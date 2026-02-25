@@ -1,3 +1,4 @@
+require("dotenv").config();
 const cors = require("cors");
 const { Client } = require("pg");
 const express = require("express");
@@ -8,11 +9,11 @@ app.use(cors());
 const port = 3000;
 
 const con = new Client({
-  hots: "localhost",
-  user: "postgres",
-  port: 5432,
-  password: "root",
-  database: "democrud",
+  host:process.env.HOST,
+  user: process.env.USER,
+  port: process.env.PORT,
+  password: process.env.PASSWORD,
+  database:process.env.DATABASE,
 });
 
 con
